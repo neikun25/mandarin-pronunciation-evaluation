@@ -1,0 +1,108 @@
+2025-08-01 12:54:12,670 - __main__ - INFO - 启动普通话发音评分系统...
+2025-08-01 12:54:12,670 - __main__ - INFO - Whisper模型加载状态: 已加载
+2025-08-01 12:54:12,765 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.110.220:5000
+2025-08-01 12:54:12,765 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-01 12:54:12,771 - werkzeug - INFO -  * Restarting with stat
+2025-08-01 12:54:15,351 - __main__ - INFO - 启动普通话发音评分系统...
+2025-08-01 12:54:15,351 - __main__ - INFO - Whisper模型加载状态: 未加载
+2025-08-01 12:54:15,357 - werkzeug - WARNING -  * Debugger is active!
+2025-08-01 12:54:15,364 - werkzeug - INFO -  * Debugger PIN: 246-293-214
+2025-08-01 12:54:15,598 - evaluate - INFO - Whisper模型加载成功，耗时0.54秒
+2025-08-01 13:55:09,614 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:09] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:09,862 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 13:55:11,196 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:11] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:33,090 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:33] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:33,398 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:33] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:37,093 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:37] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:41,559 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:41] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 13:55:41,823 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 13:55:41] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:36,733 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:36] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:36,997 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:36] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:47,060 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:47] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:47,367 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:47] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:53,631 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:53] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:32:53,940 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 14:32:55,567 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:32:55] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:33:06,174 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:33:06] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:33:06,484 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 14:33:09,751 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:33:09] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:33:14,239 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:33:14] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:33:14,552 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:33:14] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:45:30,516 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:45:30] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 14:45:30,784 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 14:45:30] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:31:42,730 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:31:42] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:31:42,984 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 15:31:44,737 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:31:44] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:31:52,651 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:31:52] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:31:52,955 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 15:31:54,611 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:31:54] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:31:57,451 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:31:57] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:41:37,400 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:41:37] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 15:41:37,665 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 15:41:38,368 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 15:41:38] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 18:28:30,407 - __main__ - INFO - 音频文件已保存: uploads\b8b76229-5f6e-43e9-8776-40fa07a702b7.webm
+2025-08-01 18:28:30,412 - __main__ - INFO - 开始评估: 目标文本='我爱学习普通话'
+2025-08-01 18:28:30,417 - evaluate - INFO - 开始评估音频: uploads\b8b76229-5f6e-43e9-8776-40fa07a702b7.webm
+2025-08-01 18:28:32,076 - evaluate - INFO - 音频转换成功: uploads\b8b76229-5f6e-43e9-8776-40fa07a702b7_a39afbfd97e541ed84bbb27303efc435.wav
+2025-08-01 18:28:32,120 - evaluate - WARNING - 音频静音部分过多
+2025-08-01 18:28:32,123 - __main__ - INFO - 评估完成: 得分=0, 耗时=1.71s
+2025-08-01 18:28:32,126 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 18:28:32] "POST /api/evaluate HTTP/1.1" 200 -
+2025-08-01 18:28:58,364 - __main__ - INFO - 音频文件已保存: uploads\c2496b7f-0ae2-4e98-9f93-978a7d4c68cb.webm
+2025-08-01 18:28:58,365 - __main__ - INFO - 开始评估: 目标文本='我爱学习普通话'
+2025-08-01 18:28:58,365 - evaluate - INFO - 开始评估音频: uploads\c2496b7f-0ae2-4e98-9f93-978a7d4c68cb.webm
+2025-08-01 18:28:58,455 - evaluate - INFO - 音频转换成功: uploads\c2496b7f-0ae2-4e98-9f93-978a7d4c68cb_7dae1a76871f45ce8515f340aeb6f8f7.wav
+2025-08-01 18:28:58,496 - evaluate - WARNING - 音频静音部分过多
+2025-08-01 18:28:58,510 - __main__ - INFO - 评估完成: 得分=0, 耗时=0.15s
+2025-08-01 18:28:58,511 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 18:28:58] "POST /api/evaluate HTTP/1.1" 200 -
+2025-08-01 18:29:15,549 - __main__ - INFO - 音频文件已保存: uploads\195ac768-ea37-4ddb-a5fa-d0cdb2f375f2.webm
+2025-08-01 18:29:15,549 - __main__ - INFO - 开始评估: 目标文本='我爱学习普通话'
+2025-08-01 18:29:15,549 - evaluate - INFO - 开始评估音频: uploads\195ac768-ea37-4ddb-a5fa-d0cdb2f375f2.webm
+2025-08-01 18:29:15,640 - evaluate - INFO - 音频转换成功: uploads\195ac768-ea37-4ddb-a5fa-d0cdb2f375f2_eadc8ea7394b407abb1d44f1b8723df9.wav
+2025-08-01 18:29:15,684 - evaluate - WARNING - 音频静音部分过多
+2025-08-01 18:29:15,700 - __main__ - INFO - 评估完成: 得分=0, 耗时=0.15s
+2025-08-01 18:29:15,701 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 18:29:15] "POST /api/evaluate HTTP/1.1" 200 -
+2025-08-01 19:29:12,303 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 19:29:12] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 19:29:12,565 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 19:29:13,129 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 19:29:13] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 19:29:31,755 - __main__ - INFO - 音频文件已保存: uploads\dfe2f190-7f7c-49f4-80fa-496d8d8686ff.webm
+2025-08-01 19:29:31,755 - __main__ - INFO - 开始评估: 目标文本='我爱学习普通话'
+2025-08-01 19:29:31,755 - evaluate - INFO - 开始评估音频: uploads\dfe2f190-7f7c-49f4-80fa-496d8d8686ff.webm
+2025-08-01 19:29:31,853 - evaluate - INFO - 音频转换成功: uploads\dfe2f190-7f7c-49f4-80fa-496d8d8686ff_5e8008a7a8b64d598cb86bdfb81e1463.wav
+2025-08-01 19:29:41,199 - evaluate - INFO - 语音识别完成 (9.28s): '1,2,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4,3,4'
+2025-08-01 19:29:41,205 - evaluate - INFO - 拼音比较完成: 匹配率=0.00, 错误数=7
+2025-08-01 19:29:41,205 - evaluate - INFO - 评分计算完成: 总分=6, 发音=0, 声调=0, 文本=0, 时长=20, 扣分=14
+2025-08-01 19:29:41,205 - evaluate - INFO - 评估完成: 用时9.45s, 得分6
+2025-08-01 19:29:41,212 - __main__ - INFO - 评估完成: 得分=6, 耗时=9.46s
+2025-08-01 19:29:41,213 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 19:29:41] "POST /api/evaluate HTTP/1.1" 200 -
+2025-08-01 19:30:23,033 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 19:30:23] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 19:30:23,282 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 19:30:23] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 21:00:29,225 - __main__ - INFO - 启动普通话发音评分系统...
+2025-08-01 21:00:29,225 - __main__ - INFO - Whisper模型加载状态: 已加载
+2025-08-01 21:00:29,385 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.110.220:5000
+2025-08-01 21:00:29,386 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-01 21:00:29,400 - werkzeug - INFO -  * Restarting with stat
+2025-08-01 21:00:31,882 - __main__ - INFO - 启动普通话发音评分系统...
+2025-08-01 21:00:31,883 - __main__ - INFO - Whisper模型加载状态: 未加载
+2025-08-01 21:00:31,890 - werkzeug - WARNING -  * Debugger is active!
+2025-08-01 21:00:31,896 - werkzeug - INFO -  * Debugger PIN: 246-293-214
+2025-08-01 21:00:32,135 - evaluate - INFO - Whisper模型加载成功，耗时0.52秒
+2025-08-01 21:01:34,755 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 21:01:34] "OPTIONS /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 21:01:35,006 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 21:01:36,131 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 21:01:36] "POST /api/generate_audio HTTP/1.1" 200 -
+2025-08-01 21:02:22,450 - __main__ - INFO - 音频文件已保存: uploads\1cdb3de5-739f-4075-a276-d98ab24aa942.webm
+2025-08-01 21:02:22,450 - __main__ - INFO - 开始评估: 目标文本='我要吃饭了'
+2025-08-01 21:02:22,451 - evaluate - INFO - 开始评估音频: uploads\1cdb3de5-739f-4075-a276-d98ab24aa942.webm
+2025-08-01 21:02:23,982 - evaluate - INFO - 音频转换成功: uploads\1cdb3de5-739f-4075-a276-d98ab24aa942_b998a01a406e4bf4a1da5042d721f93f.wav
+2025-08-01 21:02:25,003 - evaluate - INFO - 语音识别完成 (0.99s): '我要吃饭了'
+2025-08-01 21:02:25,006 - evaluate - INFO - 拼音比较完成: 匹配率=1.00, 错误数=0
+2025-08-01 21:02:25,007 - evaluate - INFO - 评分计算完成: 总分=91, 发音=40, 声调=16, 文本=15, 时长=20, 扣分=0
+2025-08-01 21:02:25,007 - evaluate - INFO - 评估完成: 用时2.56s, 得分91
+2025-08-01 21:02:25,007 - gtts.lang - WARNING - 'zh-CN' has been deprecated, falling back to 'zh-CN'. This fallback will be removed in a future version.
+2025-08-01 21:02:26,010 - __main__ - INFO - 评估完成: 得分=91, 耗时=3.56s
+2025-08-01 21:02:26,011 - werkzeug - INFO - 127.0.0.1 - - [01/Aug/2025 21:02:26] "POST /api/evaluate HTTP/1.1" 200 -

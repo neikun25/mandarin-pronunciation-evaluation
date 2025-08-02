@@ -17,21 +17,34 @@ export function useAudioRecorder() {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
-          noiseSuppression: false,
-          autoGainControl: false
+          noiseSuppression: true,
+          autoGainControl: true
         }
       })
 
-      // 设置音频分析
       audioContext = new AudioContext()
       analyser = audioContext.createAnalyser()
-      analyser.fftSize = 32
+      analyser.fftSize = 256
       microphone = audioContext.createMediaStreamSource(stream)
       microphone.connect(analyser)
 
-      // 开始音量检测
       store.maxVolume = 0
-      volumeCheckInterval = window.setInterval(checkVolume, 100)
+      store.currentVolume = 0
+      volumeCheckInterval = window.setInterval(() => {
+        const dataArray = new Uint8Array(analyser!.frequencyBinCount)
+        analyser!.getByteFrequencyData(dataArray)
+
+        const sum = dataArray.reduce((a, b) => a + b, 0)
+        const average = sum / dataArray.length
+        store.currentVolume = average
+        store.maxVolume = Math.max(store.maxVolume, average)
+
+        if (average < 10) {
+          recordingStatus.value = '音量过低，请靠近麦克风'
+        } else {
+          recordingStatus.value = '录音中...'
+        }
+      }, 200)
 
       mediaRecorder = new MediaRecorder(stream)
       audioChunks = []
@@ -41,32 +54,27 @@ export function useAudioRecorder() {
       }
 
       mediaRecorder.onstop = async () => {
-        if (volumeCheckInterval) {
-          clearInterval(volumeCheckInterval)
-        }
-
-        recordingStatus.value = '录音已停止'
-
-        if (recordingInterval) {
-          clearInterval(recordingInterval)
-          store.recordingTime = 0
-        }
-
-        // 检查录音质量
-        if (store.maxVolume < 10) {
-          recordingStatus.value = '录音音量过低，无法分析'
-          return
-        }
+        if (volumeCheckInterval) clearInterval(volumeCheckInterval)
+        if (recordingInterval) clearInterval(recordingInterval)
 
         store.audioBlob = new Blob(audioChunks, { type: 'audio/webm' })
         store.audioUrl = URL.createObjectURL(store.audioBlob)
+
+        if (store.audioBlob && store.targetText) {
+          try {
+            await store.evaluateAudio(store.audioBlob, store.targetText)
+            recordingStatus.value = '评估完成'
+          } catch (error) {
+            recordingStatus.value = '评估失败'
+            console.error('评估失败:', error)
+          }
+        }
       }
 
       mediaRecorder.start()
       store.isRecording = true
       recordingStatus.value = '录音中...'
 
-      // 更新录音时间
       const startTime = Date.now()
       recordingInterval = window.setInterval(() => {
         store.recordingTime = Math.floor((Date.now() - startTime) / 1000)
@@ -84,32 +92,10 @@ export function useAudioRecorder() {
       mediaRecorder.stop()
       store.isRecording = false
 
-      // 停止所有音轨和音频分析
-      if (microphone) {
-        microphone.disconnect()
-      }
-      if (audioContext) {
-        audioContext.close()
-      }
-      if (volumeCheckInterval) {
-        clearInterval(volumeCheckInterval)
-      }
+      if (microphone) microphone.disconnect()
+      if (audioContext) audioContext.close()
+      if (volumeCheckInterval) clearInterval(volumeCheckInterval)
     }
-  }
-
-  const checkVolume = () => {
-    if (!analyser) return
-
-    const dataArray = new Uint8Array(analyser.frequencyBinCount)
-    analyser.getByteFrequencyData(dataArray)
-
-    let sum = 0
-    for (let i = 0; i < dataArray.length; i++) {
-      sum += dataArray[i]
-    }
-    const average = sum / dataArray.length
-    store.maxVolume = Math.max(store.maxVolume, average)
-    store.currentVolume = average
   }
 
   onUnmounted(() => {

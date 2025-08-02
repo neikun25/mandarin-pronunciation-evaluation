@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import axios from 'axios'
-import { useEvaluationStore } from '@/stores/evaluation'
+import { useEvaluationStore } from '@/stores/evaluationStore'
 
 export function useEvaluation() {
   const store = useEvaluationStore()

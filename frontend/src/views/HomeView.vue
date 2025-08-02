@@ -9,6 +9,7 @@
         type="text"
         v-model="targetText"
         placeholder="请输入要朗读的文本"
+        @input="updateTargetText"
       />
     </div>
 
@@ -21,13 +22,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useEvaluationStore } from '@/stores/evaluationStore'
 import AudioControls from '@/components/AudioControls.vue'
 import VolumeMeter from '@/components/VolumeMeter.vue'
 import EvaluationResult from '@/components/EvaluationResult.vue'
 import PinyinComparison from '@/components/PinyinComparison.vue'
 
-const targetText = ref('我爱学习普通话')
+const store = useEvaluationStore()
+const targetText = computed({
+  get: () => store.targetText,
+  set: (value) => store.setTargetText(value)
+})
+
+const updateTargetText = () => {
+  store.setTargetText(targetText.value)
+}
 </script>
 
 <style scoped>

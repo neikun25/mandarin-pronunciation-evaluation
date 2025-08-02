@@ -4,53 +4,103 @@
       {{ audioError }}
     </div>
 
-    <button @click="playStandardAudio" :disabled="isGeneratingStandardAudio">
-      {{ isGeneratingStandardAudio ? '生成中...' : '🔊 播放标准发音' }}
-    </button>
-    <button @click="playPinyinAudio" v-if="hasErrors">
-      🔊 播放错误拼音
-    </button>
+    <div class="button-group top-buttons">
+      <button
+        @click="playStandardAudio"
+        :disabled="isGeneratingStandardAudio || !targetText"
+        class="standard-audio-button"
+      >
+        <span class="icon">🔊</span>
+        <span class="text">{{ isGeneratingStandardAudio ? '生成中...' : '标准发音' }}</span>
+      </button>
+      <button
+        @click="playPinyinAudio"
+        v-if="hasErrors"
+        :disabled="!hasErrors"
+        class="pinyin-button"
+      >
+        <span class="icon">📝</span>
+        <span class="text">错误拼音</span>
+      </button>
+    </div>
+
     <audio
       ref="standardAudioPlayer"
       controls
       v-if="standardAudioUrl"
-      style="display: block; margin-top: 10px;"
+      class="audio-player"
+    ></audio>
+
+    <div class="recording-section">
+      <div class="recording-controls">
+        <h3 class="section-title">录音练习</h3>
+        <div class="button-group recording-buttons">
+          <button
+            @click="startRecording"
+            :disabled="isRecording || !hasMicPermission || !targetText"
+            class="main-button record-button"
+          >
+            <span class="icon">🎤</span>
+            <span class="text">{{ isRecording ? '录音中...' : '开始录音' }}</span>
+          </button>
+          <button
+            @click="stopRecording"
+            :disabled="!isRecording"
+            class="control-button stop-button"
+          >
+            <span class="icon">⏹</span>
+            <span class="text">停止</span>
+          </button>
+          <button
+            @click="playRecording"
+            :disabled="!audioUrl"
+            class="control-button play-button"
+          >
+            <span class="icon">▶️</span>
+            <span class="text">播放</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="recording-tips">
+        <h4 class="tips-title">录音小贴士</h4>
+        <ul class="tips-list">
+          <li>• 请在安静环境下录音</li>
+          <li>• 麦克风距离嘴巴10-15厘米</li>
+          <li>• 发音清晰响亮</li>
+          <li>• 避免呼吸声直接进入麦克风</li>
+        </ul>
+      </div>
+
+      <div v-if="isRecording" class="volume-feedback">
+        <div class="volume-bar" :style="{ width: Math.min(currentVolume * 2, 100) + '%' }"></div>
+        <div class="volume-text">
+          当前音量: {{ Math.min(currentVolume * 2, 100).toFixed(0) }}%
+          <span v-if="showLowVolumeWarning" class="warning-text">(音量过低)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-messages">
+      <div v-if="!hasMicPermission" class="alert alert-warning">
+        <span class="alert-icon">⚠️</span>
+        请允许麦克风访问权限以使用录音功能
+      </div>
+      <div :class="['recording-status', { recording: isRecording }]">
+        {{ recordingStatus }}
+      </div>
+      <div class="recording-time" v-if="recordingTime > 0">
+        ⏱️ 录音时长: {{ recordingTime }}秒
+      </div>
+    </div>
+
+    <audio
+      ref="audioPlayer"
+      controls
+      v-if="audioUrl"
+      class="audio-player"
     ></audio>
   </div>
-
-  <div class="recording-controls">
-    <button @click="startRecording" :disabled="isRecording || !hasMicPermission">
-      🎤 {{ isRecording ? '录音中...' : '开始录音' }}
-    </button>
-    <button @click="stopRecording" :disabled="!isRecording">
-      ⏹ 停止
-    </button>
-    <button @click="playRecording" :disabled="!audioUrl">
-      ▶️ 播放录音
-    </button>
-  </div>
-
-  <div class="status-messages">
-    <div v-if="!hasMicPermission" class="alert alert-warning">
-      请允许麦克风访问权限以使用录音功能
-    </div>
-    <div v-if="showLowVolumeWarning" class="alert alert-danger">
-      检测到录音音量过低，请靠近麦克风并大声朗读
-    </div>
-    <div :class="['recording-status', { recording: isRecording }]">
-      {{ recordingStatus }}
-    </div>
-    <div class="recording-time" v-if="recordingTime > 0">
-      录音时长: {{ recordingTime }}秒
-    </div>
-  </div>
-
-  <audio
-    ref="audioPlayer"
-    controls
-    v-if="audioUrl"
-    style="display: block; margin-top: 10px;"
-  ></audio>
 </template>
 
 <script setup lang="ts">
@@ -64,9 +114,9 @@ const { startRecording, stopRecording, recordingStatus } = useAudioRecorder()
 const audioPlayer = ref<HTMLAudioElement | null>(null)
 const standardAudioPlayer = ref<HTMLAudioElement | null>(null)
 const isGeneratingStandardAudio = ref(false)
-const targetText = ref('我爱学习普通话')
 const audioError = ref<string | null>(null)
 
+const targetText = computed(() => store.targetText)
 const hasMicPermission = computed(() => store.hasMicPermission)
 const isRecording = computed(() => store.isRecording)
 const recordingTime = computed(() => store.recordingTime)
@@ -77,7 +127,7 @@ const currentVolume = computed(() => store.currentVolume)
 const hasErrors = computed(() => store.evaluationData?.mistakes && store.evaluationData.mistakes.length > 0)
 
 const showLowVolumeWarning = computed(() => {
-  return currentVolume.value < 10 && maxVolume.value < 20
+  return isRecording.value && currentVolume.value < 10
 })
 
 onMounted(() => {
@@ -94,23 +144,19 @@ const playStandardAudio = async () => {
   audioError.value = null
 
   try {
-    // 生成音频
     await store.generateStandardAudio(targetText.value)
 
     if (!standardAudioPlayer.value) {
       throw new Error("音频播放器未初始化")
     }
 
-    // 重置音频播放器
     standardAudioPlayer.value.src = store.standardAudioUrl || ''
     standardAudioPlayer.value.load()
 
-    // 添加错误处理
     standardAudioPlayer.value.onerror = () => {
       audioError.value = "播放音频失败"
     }
 
-    // 尝试播放
     await standardAudioPlayer.value.play().catch(e => {
       audioError.value = "播放失败: " + e.message
     })
@@ -125,7 +171,6 @@ const playStandardAudio = async () => {
 
 const playRecording = () => {
   if (audioPlayer.value && store.audioUrl) {
-    // 重置音频以强制重新加载
     audioPlayer.value.src = store.audioUrl
     audioPlayer.value.load()
 
@@ -146,10 +191,9 @@ const playPinyinAudio = () => {
     const pinyin = mistake.expected
 
     if (pinyin) {
-      // 这里需要实现播放单个拼音的功能
       console.log('播放拼音:', pinyin)
       index++
-      setTimeout(playNext, 1000) // 1秒间隔
+      setTimeout(playNext, 1000)
     }
   }
 
@@ -158,48 +202,187 @@ const playPinyinAudio = () => {
 </script>
 
 <style scoped>
-.audio-controls,
-.recording-controls {
+.audio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+}
+
+.button-group {
   display: flex;
   gap: 10px;
-  margin: 15px 0;
-  flex-wrap: wrap;
+  align-items: center;
+}
+
+.top-buttons {
+  margin-bottom: 10px;
+}
+
+.recording-buttons {
+  margin-bottom: 15px;
 }
 
 button {
-  background-color: #3498db;
-  color: white;
   border: none;
-  padding: 10px 15px;
-  border-radius: 4px;
+  padding: 10px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 16px;
-  transition: background-color 0.3s;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-button:hover {
-  background-color: #2980b9;
+.main-button {
+  min-width: 140px;
+  padding: 12px 20px;
+  font-size: 15px;
+}
+
+.control-button {
+  min-width: 90px;
+}
+
+.standard-audio-button {
+  background-color: #4285f4;
+  color: white;
+}
+
+.standard-audio-button:hover:not(:disabled) {
+  background-color: #3367d6;
+  transform: translateY(-1px);
+}
+
+.pinyin-button {
+  background-color: #9c27b0;
+  color: white;
+}
+
+.pinyin-button:hover:not(:disabled) {
+  background-color: #7b1fa2;
+  transform: translateY(-1px);
+}
+
+.record-button {
+  background-color: #ff5a5f;
+  color: white;
+}
+
+.record-button:hover:not(:disabled) {
+  background-color: #e53935;
+  transform: translateY(-1px);
+}
+
+.stop-button {
+  background-color: #6c757d;
+  color: white;
+}
+
+.stop-button:hover:not(:disabled) {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+}
+
+.play-button {
+  background-color: #20c997;
+  color: white;
+}
+
+.play-button:hover:not(:disabled) {
+  background-color: #17a2b8;
+  transform: translateY(-1px);
 }
 
 button:disabled {
-  background-color: #95a5a6;
+  opacity: 0.65;
+  transform: none !important;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
-.recording-controls button:nth-child(2) {
-  background-color: #e74c3c;
+.icon {
+  margin-right: 6px;
+  font-size: 16px;
 }
 
-.recording-controls button:nth-child(2):hover {
-  background-color: #c0392b;
+.text {
+  white-space: nowrap;
 }
 
-.recording-controls button:nth-child(3) {
-  background-color: #2ecc71;
+.recording-tips {
+  background: #f8f9fa;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  border: 1px solid #e9ecef;
 }
 
-.recording-controls button:nth-child(3):hover {
-  background-color: #27ae60;
+.tips-title {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  color: #555;
+  font-weight: 500;
+}
+
+.tips-list {
+  margin: 5px 0 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: #666;
+  list-style-type: none;
+}
+
+.tips-list li {
+  padding: 4px 0;
+}
+
+.volume-feedback {
+  margin: 15px 0;
+  background: #f1f3f5;
+  border-radius: 8px;
+  height: 26px;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.volume-bar {
+  background: linear-gradient(to right, #20c997, #f1c40f);
+  height: 100%;
+  transition: width 0.2s;
+}
+
+.volume-text {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  line-height: 26px;
+  color: #333;
+  font-weight: 500;
+}
+
+.warning-text {
+  color: #e53935;
+  font-weight: bold;
 }
 
 .status-messages {
@@ -207,38 +390,75 @@ button:disabled {
 }
 
 .alert {
-  padding: 10px;
+  padding: 12px;
   margin-bottom: 15px;
-  border-radius: 4px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
 }
 
 .alert-warning {
   background-color: #fff3e0;
   color: #e65100;
+  border: 1px solid #ffe0b2;
 }
 
 .alert-danger {
   background-color: #ffebee;
   color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+.alert-icon {
+  margin-right: 8px;
+  font-size: 18px;
 }
 
 .recording-status {
   margin: 10px 0;
+  font-size: 14px;
+  color: #666;
 }
 
 .recording-status.recording {
-  color: #e74c3c;
+  color: #e53935;
   animation: pulse 1.5s infinite;
+}
+
+.recording-time {
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+}
+
+.audio-player {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 8px;
+  background: #f1f3f5;
 }
 
 @keyframes pulse {
   0% { opacity: 1; }
-  50% { opacity: 0.5; }
+  50% { opacity: 0.6; }
   100% { opacity: 1; }
 }
 
-audio {
-  width: 100%;
-  margin-top: 10px;
+@media (max-width: 480px) {
+  .button-group {
+    flex-wrap: wrap;
+  }
+
+  .main-button,
+  .control-button {
+    min-width: calc(50% - 5px);
+    flex-grow: 1;
+  }
+
+  .audio-controls {
+    padding: 15px;
+  }
 }
 </style>
